@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  height:100vh;
+  background:#fff7fb;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.container{
+  text-align:center;
+  padding:40px;
+  max-width:420px;
+}
+
+.character{
+  width:220px;
+  margin:0 auto 20px;
+  animation: float 4s ease-in-out infinite;
+}
+
+h1{
+  font-size:26px;
+  color:#ff5c8a;
+  margin-bottom:10px;
+}
+
+p{
+  font-size:15px;
+  color:#555;
+  line-height:1.6;
+  margin-bottom:25px;
+}
+
+button{
+  background:#ff5c8a;
+  color:white;
+  border:none;
+  padding:12px 26px;
+  border-radius:30px;
+  font-size:15px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#ff3f76;
+  transform:scale(1.05);
+}
+
+.heart{
+  position:absolute;
+  color:#ff8fb3;
+  font-size:18px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall{
+  from{ transform:translateY(-10vh); opacity:1; }
+  to{ transform:translateY(110vh); opacity:0; }
+}
+
+@keyframes float{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-10px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <img src="../images/download.jpg" class="character" alt="cute">
+
+  <h1>Hey 💗</h1>
+
+  <p>
+    Mujhe pata nahi ye perfect hai ya nahi,  
+    bas itna pata hai ke ye  
+    **sirf apke liye** banaya hai my cute wife.
+  </p>
+
+  <button onclick="goNext()">Andar chalo 🌸</button>
+</div>
+
+<script>
+function goNext(){
+  window.location.href = "memory.html";
+}
+
+// falling hearts
+for(let i=0;i<20;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(Math.random()*4+4)+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>

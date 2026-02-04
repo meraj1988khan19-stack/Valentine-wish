@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Lane 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background:#fff;
+  color:#444;
+  line-height:1.6;
+}
+
+.section{
+  padding:80px 20px;
+}
+
+.card{
+  max-width:420px;
+  margin:0 auto 60px;
+  text-align:center;
+  opacity:0;
+  transform:translateY(30px);
+  transition:1s ease;
+}
+
+.card.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+h2{
+  color:#ff5c8a;
+  font-size:24px;
+  margin-bottom:15px;
+}
+
+p{
+  font-size:16px;
+  line-height:1.7;
+}
+
+.next{
+  text-align:center;
+  padding:40px;
+}
+
+button{
+  background:#ff5c8a;
+  color:white;
+  border:none;
+  padding:12px 26px;
+  border-radius:30px;
+  font-size:14px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="section">
+  <div class="card">
+    <h2>Thora sa sach 💭</h2>
+    <p>
+      Kuch log aise hotay hain  
+      jo bina kuch kiye bhi  
+      sab kuch acha kar dete hain jese ke ap meri jawnnnn.
+    </p>
+  </div>
+</div>
+
+<div class="section" style="background:#fff7fb;">
+  <div class="card">
+    <h2>Random moments ✨</h2>
+    <p>
+      Baaton ka koi topic na ho,  
+      phir bhi baat chalti rahe…  
+      shayad wohi moments  
+      yaad ban jate hain.
+    </p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="card">
+    <h2>Simple si baat 💗</h2>
+    <p>
+      Ye page memories ke liye nahi,  
+      ye sirf ek feeling ke liye hai.  
+      Jo explain nahi hoti.
+    </p>
+  </div>
+</div>
+
+<div class="next">
+  <button onclick="goNext()">Aage chalte hain 🌸</button>
+</div>
+
+<script>
+const cards = document.querySelectorAll('.card');
+
+// Show cards on scroll
+function showCards(){
+  cards.forEach(card=>{
+    const top = card.getBoundingClientRect().top;
+    if(top < window.innerHeight - 50){
+      card.classList.add('show');
+    }
+  });
+}
+
+window.addEventListener('scroll', showCards);
+window.addEventListener('load', showCards);
+
+function goNext(){
+  window.location.href="games.html";
+}
+</script>
+
+</body>
+</html>

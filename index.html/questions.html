@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questions & Feelings 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background:#fff7fb;
+  text-align:center;
+  overflow-x:hidden;
+  color:#444;
+}
+
+h1{
+  margin:40px 0 20px;
+  color:#ff5c8a;
+  font-size:28px;
+}
+
+.question-box{
+  background:#ffe1ea;
+  margin:20px auto;
+  padding:20px 30px;
+  max-width:400px;
+  border-radius:30px;
+  box-shadow: 0 6px 15px rgba(255,92,138,0.3);
+  font-size:16px;
+  position:relative;
+}
+
+.answer{
+  margin-top:15px;
+  min-height:50px;
+  color:#ff5c8a;
+  font-weight:bold;
+  font-size:15px;
+  line-height:1.5;
+}
+
+.task-btn{
+  background: linear-gradient(45deg,#ff92ac,#ff5c8a);
+  color:white;
+  border:none;
+  padding:12px 26px;
+  border-radius:30px;
+  font-size:15px;
+  cursor:pointer;
+  margin-top:15px;
+  font-weight:bold;
+  box-shadow: 0 6px 15px rgba(255,92,138,0.4);
+  transition:0.3s;
+  position:relative;
+  overflow:hidden;
+}
+
+.task-btn:hover{
+  transform: scale(1.08);
+  box-shadow: 0 10px 20px rgba(255,92,138,0.6);
+}
+
+/* Confetti */
+.confetti-piece{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background: #ff5c8a;
+  opacity:0.9;
+  animation: fall 2s linear forwards;
+  border-radius:50%;
+}
+
+@keyframes fall{
+  0%{ transform: translateY(0) rotate(0deg); }
+  100%{ transform: translateY(300px) rotate(360deg); opacity:0; }
+}
+
+/* Next Button */
+.next button{
+  background: linear-gradient(45deg,#ff92ac,#ff5c8a,#ffc0d9);
+  color:white;
+  border:none;
+  padding:16px 32px;
+  border-radius:40px;
+  font-size:18px;
+  cursor:pointer;
+  font-weight:bold;
+  box-shadow: 0 8px 20px rgba(255,92,138,0.5);
+  position:relative;
+  overflow:hidden;
+  transition:0.3s;
+  margin-bottom:40px;
+}
+
+.next button::after{
+  content:'';
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:rgba(255,255,255,0.3);
+  transform: skewX(-20deg);
+  transition:0.5s;
+}
+
+.next button:hover::after{
+  left:200%;
+}
+
+.next button:hover{
+  transform: scale(1.1);
+  box-shadow: 0 12px 25px rgba(255,92,138,0.7);
+}
+
+.next button:active{
+  transform: scale(0.95);
+}
+</style>
+</head>
+
+<body>
+
+<h1>Fun Questions 💭</h1>
+
+<div class="question-box">
+  <div class="question">What makes everything better?</div>
+  <button class="task-btn" onclick="showAnswer(this, 'Your smile 😊, your eyes  👀,  makes everything perfect! 💖')">Reveal Answer</button>
+  <div class="answer"></div>
+</div>
+
+<div class="question-box">
+  <div class="question">What feels like home?</div>
+  <button class="task-btn" onclick="showAnswer(this, 'Being with you is home… every moment 💗')">Reveal Answer</button>
+  <div class="answer"></div>
+</div>
+
+<div class="question-box">
+  <div class="question">What is my favorite thing about you?</div>
+  <button class="task-btn" onclick="showAnswer(this, 'Your carefull, your kindness, your lips 💋🤭, your love… everything! ❤️')">Reveal Answer</button>
+  <div class="answer"></div>
+</div>
+
+<div class="next">
+  <button id="nextBtn" onclick="goNext()">Aage chalte hain 🌸</button>
+</div>
+
+<script>
+function showAnswer(btn, text){
+  const ansDiv = btn.nextElementSibling;
+  ansDiv.innerHTML = "";
+  let i=0;
+  function typeWriter(){
+    if(i<text.length){
+      ansDiv.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeWriter,40);
+    }
+  }
+  typeWriter();
+
+  // Confetti
+  for(let j=0;j<30;j++){
+    const c = document.createElement('div');
+    c.className='confetti-piece';
+    c.style.left = Math.random()*window.innerWidth+'px';
+    c.style.top = '-10px';
+    c.style.background = `hsl(${Math.random()*360},70%,70%)`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2500);
+  }
+}
+
+// Next button bounce
+const nextBtn = document.getElementById('nextBtn');
+nextBtn.addEventListener('click', ()=>{
+  nextBtn.style.transform="scale(0.95)";
+  setTimeout(()=> nextBtn.style.transform="scale(1.1)",150);
+});
+
+function goNext(){
+  window.location.href="cake.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Games World 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background:#fff7fb;
+  color:#444;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+h1{
+  font-size:28px;
+  color:#ff5c8a;
+  margin:40px 0 20px;
+}
+
+.game-section{
+  margin:50px 0;
+}
+
+#catch-game{
+  position:relative;
+  height:300px;
+  background:#ffe6f0;
+  border-radius:20px;
+  margin:20px auto;
+  max-width:420px;
+  overflow:hidden;
+}
+
+.heart{
+  position:absolute;
+  font-size:24px;
+  color:#ff5c8a;
+  user-select:none;
+}
+
+#score{
+  font-weight:bold;
+  margin-top:10px;
+}
+
+#flip-game{
+  max-width:420px;
+  margin:20px auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+
+.card-item{
+  width:80px;
+  height:80px;
+  background:#ffdae5;
+  border-radius:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:24px;
+  cursor:pointer;
+  user-select:none;
+  transition:0.3s;
+  position:relative;
+}
+
+.card-item.flipped{
+  background:#ff5c8a;
+  color:white;
+}
+
+.reaction{
+  margin-top:15px;
+  color:#ff5c8a;
+  min-height:20px;
+  font-weight:bold;
+}
+
+/* Upgraded Aage button */
+.next button{
+  background: linear-gradient(45deg,#ff92ac,#ff5c8a);
+  color:white;
+  border:none;
+  padding:14px 28px;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  font-weight:bold;
+  box-shadow: 0 6px 15px rgba(255,92,138,0.4);
+  transition: 0.3s;
+}
+
+.next button:hover{
+  transform: scale(1.08);
+  box-shadow: 0 10px 20px rgba(255,92,138,0.6);
+}
+
+/* Confetti */
+.confetti-piece{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background: #ff5c8a;
+  opacity:0.9;
+  animation: fall 2s linear forwards;
+  border-radius:50%;
+}
+
+@keyframes fall{
+  0%{ transform: translateY(0) rotate(0deg); }
+  100%{ transform: translateY(300px) rotate(360deg); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Games World 💖</h1>
+
+<!-- Catch the hearts game -->
+<div class="game-section">
+  <h2>Catch the 10 Hearts 💗</h2>
+  <div id="catch-game"></div>
+  <div id="score">Score: 0</div>
+</div>
+
+<!-- Flip & Match cards -->
+<div class="game-section">
+  <h2>Flip & Match 🎴</h2>
+  <div id="flip-game"></div>
+  <div class="reaction" id="reaction"></div>
+</div>
+
+<div class="next">
+  <button onclick="goNext()">Aage chalte hain 🌸</button>
+</div>
+
+<script>
+// ========== Catch the Hearts ==========
+const catchGame = document.getElementById('catch-game');
+let score = 0;
+const scoreTarget = 10; // jitne hearts catch = completion
+
+function spawnHeart(){
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerText = '❤';
+  heart.style.left = Math.random()*(catchGame.offsetWidth-30)+'px';
+  heart.style.top = '-30px';
+  catchGame.appendChild(heart);
+
+  let fall = setInterval(()=>{
+    let top = parseInt(heart.style.top);
+    if(top > catchGame.offsetHeight){
+      clearInterval(fall);
+      heart.remove();
+    } else {
+      heart.style.top = top + 2 + 'px';
+    }
+  },10);
+
+  heart.addEventListener('click', ()=>{
+    score++;
+    document.getElementById('score').innerText = "Score: "+score;
+    clearInterval(fall);
+    heart.remove();
+
+    if(score >= scoreTarget){
+      celebrate("💖 Congratulations! You caught all hearts!");
+    }
+  });
+}
+
+setInterval(spawnHeart, 1000);
+
+// ========== Flip & Match ==========
+const flipGame = document.getElementById('flip-game');
+const reactions = ["😊 Cute!", "😄 Oops!", "💖 Love it!", "😆 Try again!", "🥰 So sweet!"];
+let cards = [];
+let flipped = [];
+let matches = 0;
+
+const symbols = ['💗','💌','🌸','💖','💗','💌','🌸','💖'];
+symbols.sort(()=>0.5-Math.random());
+
+symbols.forEach(sym=>{
+  const div = document.createElement('div');
+  div.className = 'card-item';
+  div.dataset.symbol = sym;
+  div.addEventListener('click', flipCard);
+  flipGame.appendChild(div);
+  cards.push(div);
+});
+
+function flipCard(e){
+  const card = e.currentTarget;
+  if(card.classList.contains('flipped') || flipped.length==2) return;
+
+  card.classList.add('flipped');
+  card.innerText = card.dataset.symbol;
+  flipped.push(card);
+
+  if(flipped.length==2){
+    setTimeout(checkMatch,500);
+  }
+}
+
+function checkMatch(){
+  const [a,b] = flipped;
+  if(a.dataset.symbol === b.dataset.symbol){
+    matches++;
+    document.getElementById('reaction').innerText = "💖 Match!";
+    a.removeEventListener('click',flipCard);
+    b.removeEventListener('click',flipCard);
+    if(matches === symbols.length/2){
+      celebrate("🎉 Amazing! You matched all cards!");
+    }
+  } else {
+    a.classList.remove('flipped');
+    b.classList.remove('flipped');
+    a.innerText = '';
+    b.innerText = '';
+    document.getElementById('reaction').innerText = reactions[Math.floor(Math.random()*reactions.length)];
+  }
+  flipped = [];
+}
+
+// ========== Confetti / Celebration ==========
+function celebrate(message){
+  alert(message); // simple congratulation
+  // small confetti
+  for(let i=0;i<50;i++){
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.left = Math.random()*window.innerWidth+'px';
+    c.style.top = '-10px';
+    c.style.background = `hsl(${Math.random()*360},70%,70%)`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2000);
+  }
+}
+
+// ========== Next button ==========
+function goNext(){
+  window.location.href="tasks.html";
+}
+</script>
+
+</body>
+</html>
